@@ -1,0 +1,103 @@
+@model Order
+@{
+    ViewData["Title"] = "Редактирование заказа";
+}
+
+<div class="form-container">
+    <form asp-action="Edit" method="post" id="orderForm">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="OrderDate" />
+        <input type="hidden" asp-for="TotalAmount" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group">
+            <label asp-for="CustomerId"></label>
+            <select asp-for="CustomerId" asp-items="@(new SelectList(ViewBag.Customers, "Id", "FullName"))" class="form-control">
+                <option value="">-- Выберите клиента --</option>
+            </select>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Status"></label>
+            <select asp-for="Status" class="form-control">
+                <option value="Новый">Новый</option>
+                <option value="В обработке">В обработке</option>
+                <option value="Выполнен">Выполнен</option>
+                <option value="Отменён">Отменён</option>
+            </select>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <h3>Товары в заказе</h3>
+        <div id="orderItems">
+            @if (Model.OrderItems != null && Model.OrderItems.Any())
+            {
+                @foreach (var item in Model.OrderItems)
+                {
+                    <div class="order-item-row">
+                        <select name="productIds" class="form-control product-select">
+                            <option value="">-- Выберите товар --</option>
+                            @foreach (var product in ViewBag.Products)
+                            {
+                                <option value="@product.Id" data-price="@product.Price" selected="@(product.Id == item.ProductId ? true : null)">
+                                    @product.Name — @product.Price.ToString("C")
+                                </option>
+                            }
+                        </select>
+                        <input type="number" name="quantities" class="form-control" placeholder="Кол-во" min="1" value="@item.Quantity" />
+                        <button type="button" class="btn btn-danger btn-sm remove-item"><i class="fas fa-times"></i></button>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="order-item-row">
+                    <select name="productIds" class="form-control product-select">
+                        <option value="">-- Выберите товар --</option>
+                        @foreach (var product in ViewBag.Products)
+                        {
+                            <option value="@product.Id" data-price="@product.Price">@product.Name — @product.Price.ToString("C")</option>
+                        }
+                    </select>
+                    <input type="number" name="quantities" class="form-control" placeholder="Кол-во" min="1" value="1" />
+                    <button type="button" class="btn btn-danger btn-sm remove-item"><i class="fas fa-times"></i></button>
+                </div>
+            }
+        </div>
+        <button type="button" class="btn btn-secondary add-item"><i class="fas fa-plus"></i> Добавить товар</button>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Сохранить</button>
+            <a href="/Orders" class="btn btn-secondary"><i class="fas fa-times"></i> Отмена</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelector('.add-item').addEventListener('click', function() {
+            const container = document.getElementById('orderItems');
+            const firstRow = container.querySelector('.order-item-row');
+            const newRow = firstRow.cloneNode(true);
+            newRow.querySelectorAll('input').forEach(i => i.value = '1');
+            newRow.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+            container.appendChild(newRow);
+            attachRemoveHandler(newRow);
+        });
+
+        function attachRemoveHandler(row) {
+            row.querySelector('.remove-item').addEventListener('click', function() {
+                if (document.querySelectorAll('.order-item-row').length > 1) {
+                    row.remove();
+                }
+            });
+        }
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const row = this.closest('.order-item-row');
+                if (document.querySelectorAll('.order-item-row').length > 1) {
+                    row.remove();
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,27 @@
+@model Category
+@{
+    ViewData["Title"] = "Удаление категории";
+}
+
+<div class="delete-container">
+    <div class="delete-icon"><i class="fas fa-exclamation-triangle"></i></div>
+    <h3>Вы уверены, что хотите удалить эту категорию?</h3>
+    <div class="delete-info">
+        <p><strong>Название:</strong> @Model.Name</p>
+        <p><strong>Описание:</strong> @Model.Description</p>
+        <p><strong>Товаров в категории:</strong> @Model.Products.Count</p>
+    </div>
+    @if (Model.Products.Count > 0)
+    {
+        <div class="alert alert-warning">Нельзя удалить категорию, в которой есть товары. Сначала переместите или удалите товары.</div>
+        <a href="/Categories" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Назад</a>
+    }
+    else
+    {
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i> Удалить</button>
+            <a href="/Categories" class="btn btn-secondary"><i class="fas fa-times"></i> Отмена</a>
+        </form>
+    }
+</div>

@@ -1,0 +1,45 @@
+@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Заказы";
+}
+
+<div class="page-header">
+    <p class="page-description">Управление заказами</p>
+    <a href="/Orders/Create" class="btn btn-primary"><i class="fas fa-plus"></i> Создать заказ</a>
+</div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Клиент</th>
+                <th>Дата</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>#@item.Id</td>
+                    <td>@item.Customer?.FullName</td>
+                    <td>@item.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@item.TotalAmount.ToString("C")</td>
+                    <td>
+                        <span class="badge @(item.Status == "Новый" ? "badge-blue" : item.Status == "Выполнен" ? "badge-green" : item.Status == "Отменён" ? "badge-red" : "badge-orange")">
+                            @item.Status
+                        </span>
+                    </td>
+                    <td class="actions">
+                        <a href="/Orders/Details/@item.Id" class="btn btn-sm btn-info"><i class="fas fa-eye"></i></a>
+                        <a href="/Orders/Edit/@item.Id" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i></a>
+                        <a href="/Orders/Delete/@item.Id" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,50 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Каталог товаров";
+}
+
+<h1 class="mb-4">Каталог товаров</h1>
+
+<div class="row mb-4">
+    <div class="col">
+        <div class="btn-group" role="group">
+            <a asp-action="Index" asp-route-categoryId="" class="btn @(ViewBag.SelectedCategory == null ? "btn-primary" : "btn-outline-primary")">Все</a>
+            @foreach (var cat in ViewBag.Categories)
+            {
+                <a asp-action="Index" asp-route-categoryId="@cat.Id" class="btn @(ViewBag.SelectedCategory == cat.Id ? "btn-primary" : "btn-outline-primary")">@cat.Name</a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var product in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <span style="font-size: 4rem;">@(product.Category?.Name == "Электроника" ? "💻" : product.Category?.Name == "Одежда" ? "👕" : "📚")</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text text-muted">@product.Description</p>
+                    <p class="card-text">
+                        <span class="badge bg-secondary">@product.Category?.Name</span>
+                    </p>
+                    <h4 class="text-primary">@product.Price.ToString("C")</h4>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline w-100">
+                        <input type="hidden" name="productId" value="@product.Id" />
+                        <button type="submit" class="btn btn-success w-100">В корзину</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Товары не найдены.</div>
+}

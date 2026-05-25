@@ -1,0 +1,60 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Корзина";
+}
+
+<h1 class="mb-4">Корзина</h1>
+
+@if (!Model.Items.Any())
+{
+    <div class="alert alert-info">Корзина пуста. <a asp-controller="Home" asp-action="Index">Перейти в каталог</a></div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            <strong>@item.Product?.Name</strong>
+                            <br /><small class="text-muted">@item.Product?.Category?.Name</small>
+                        </td>
+                        <td>@item.Product?.Price.ToString("C")</td>
+                        <td>
+                            <form asp-action="UpdateQuantity" method="post" class="d-flex align-items-center gap-2">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control" style="width: 70px;" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Обновить</button>
+                            </form>
+                        </td>
+                        <td><strong>@((item.Quantity * item.Product?.Price).GetValueOrDefault().ToString("C"))</strong></td>
+                        <td>
+                            <form asp-action="Remove" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="table-info">
+                    <td colspan="3" class="text-end"><h5 class="mb-0">Итого:</h5></td>
+                    <td><h5 class="mb-0">@Model.TotalPrice.ToString("C")</h5></td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}

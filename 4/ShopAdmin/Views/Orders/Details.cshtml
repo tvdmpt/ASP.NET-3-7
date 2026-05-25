@@ -1,0 +1,61 @@
+@model Order
+@{
+    ViewData["Title"] = $"Заказ #{Model.Id}";
+}
+
+<div class="detail-container">
+    <div class="detail-header">
+        <h2>Заказ #@Model.Id</h2>
+        <div class="detail-actions">
+            <a href="/Orders/Edit/@Model.Id" class="btn btn-warning"><i class="fas fa-edit"></i> Редактировать</a>
+            <a href="/Orders" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Назад</a>
+        </div>
+    </div>
+    <div class="detail-body">
+        <div class="detail-row">
+            <span class="detail-label">Клиент:</span>
+            <span class="detail-value">@Model.Customer?.FullName (@Model.Customer?.Email)</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Дата заказа:</span>
+            <span class="detail-value">@Model.OrderDate.ToString("dd.MM.yyyy HH:mm")</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Статус:</span>
+            <span class="detail-value">
+                <span class="badge @(Model.Status == "Новый" ? "badge-blue" : Model.Status == "Выполнен" ? "badge-green" : Model.Status == "Отменён" ? "badge-red" : "badge-orange")">
+                    @Model.Status
+                </span>
+            </span>
+        </div>
+    </div>
+
+    <h3>Состав заказа</h3>
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    <tr>
+                        <td>@item.Product?.Name</td>
+                        <td>@item.UnitPrice.ToString("C")</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.TotalPrice.ToString("C")</td>
+                    </tr>
+                }
+                <tr class="total-row">
+                    <td colspan="3"><strong>Итого:</strong></td>
+                    <td><strong>@Model.TotalAmount.ToString("C")</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

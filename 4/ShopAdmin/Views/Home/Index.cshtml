@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Дашборд";
+}
+
+<div class="stats-grid">
+    <div class="stat-card blue">
+        <div class="stat-icon"><i class="fas fa-tags"></i></div>
+        <div class="stat-info">
+            <span class="stat-number">@ViewBag.CategoriesCount</span>
+            <span class="stat-label">Категории</span>
+        </div>
+        <a href="/Categories" class="stat-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="stat-card green">
+        <div class="stat-icon"><i class="fas fa-box"></i></div>
+        <div class="stat-info">
+            <span class="stat-number">@ViewBag.ProductsCount</span>
+            <span class="stat-label">Товары</span>
+        </div>
+        <a href="/Products" class="stat-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="stat-card orange">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-info">
+            <span class="stat-number">@ViewBag.CustomersCount</span>
+            <span class="stat-label">Клиенты</span>
+        </div>
+        <a href="/Customers" class="stat-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="stat-card purple">
+        <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="stat-info">
+            <span class="stat-number">@ViewBag.OrdersCount</span>
+            <span class="stat-label">Заказы</span>
+        </div>
+        <a href="/Orders" class="stat-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+    </div>
+</div>
+
+<h2 class="section-title">Последние заказы</h2>
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Клиент</th>
+                <th>Дата</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in ViewBag.RecentOrders)
+            {
+                <tr>
+                    <td>#@order.Id</td>
+                    <td>@order.Customer?.FullName</td>
+                    <td>@order.OrderDate.ToString("dd.MM.yyyy")</td>
+                    <td>@order.TotalAmount.ToString("C")</td>
+                    <td><span class="badge @(order.Status == "Новый" ? "badge-blue" : order.Status == "Выполнен" ? "badge-green" : "badge-orange")">@order.Status</span></td>
+                    <td>
+                        <a href="/Orders/Details/@order.Id" class="btn btn-sm btn-info"><i class="fas fa-eye"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

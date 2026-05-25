@@ -1,0 +1,22 @@
+@model Order
+@{
+    ViewData["Title"] = "Удаление заказа";
+}
+
+<div class="delete-container">
+    <div class="delete-icon"><i class="fas fa-exclamation-triangle"></i></div>
+    <h3>Вы уверены, что хотите удалить этот заказ?</h3>
+    <div class="delete-info">
+        <p><strong>ID заказа:</strong> #@Model.Id</p>
+        <p><strong>Клиент:</strong> @Model.Customer?.FullName</p>
+        <p><strong>Дата:</strong> @Model.OrderDate.ToString("dd.MM.yyyy HH:mm")</p>
+        <p><strong>Сумма:</strong> @Model.TotalAmount.ToString("C")</p>
+        <p><strong>Статус:</strong> @Model.Status</p>
+        <p><strong>Товаров:</strong> @Model.OrderItems.Count</p>
+    </div>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i> Удалить</button>
+        <a href="/Orders" class="btn btn-secondary"><i class="fas fa-times"></i> Отмена</a>
+    </form>
+</div>
