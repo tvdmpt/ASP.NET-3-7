@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Администрирование";
+}
+
+<h1>Панель администратора</h1>
+<div class="card shadow-sm border-danger">
+    <div class="card-body">
+        <h5 class="card-title text-danger">@User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value</h5>
+        <p class="card-text">Этот раздел доступен только пользователям с ролью <strong>Admin</strong>.</p>
+        <hr />
+        <p>Здесь администратор может управлять пользователями и настройками системы.</p>
+    </div>
+</div>

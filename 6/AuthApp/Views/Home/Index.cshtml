@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Добро пожаловать в AuthApp</h1>
+    <p class="lead">Приложение с регистрацией и авторизацией пользователей на ASP.NET Core MVC</p>
+    <hr class="my-4" />
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Регистрация</h5>
+                    <p class="card-text">Создайте учётную запись для доступа к защищённым разделам.</p>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Зарегистрироваться</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Авторизация</h5>
+                    <p class="card-text">Выполните вход в систему с использованием логина и пароля.</p>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-success">Войти</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Роли</h5>
+                    <p class="card-text">Система поддерживает роли: Admin, Moderator и User.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

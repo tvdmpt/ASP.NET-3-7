@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Модерация";
+}
+
+<h1>Панель модератора</h1>
+<div class="card shadow-sm border-warning">
+    <div class="card-body">
+        <h5 class="card-title text-warning">@User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value</h5>
+        <p class="card-text">Этот раздел доступен пользователям с ролями <strong>Moderator</strong> или <strong>Admin</strong>.</p>
+        <hr />
+        <p>Здесь модератор может управлять контентом.</p>
+    </div>
+</div>

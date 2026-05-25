@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f3e5f5"/>
+  <rect x="160" y="80" width="80" height="130" rx="3" fill="#ab47bc"/>
+  <rect x="165" y="85" width="70" height="115" fill="#ce93d8"/>
+  <rect x="170" y="95" width="60" height="8" rx="2" fill="#8e24aa"/>
+  <rect x="170" y="110" width="50" height="6" rx="2" fill="#9c27b0"/>
+  <rect x="170" y="125" width="55" height="6" rx="2" fill="#8e24aa"/>
+  <text x="200" y="255" text-anchor="middle" font-family="Arial" font-size="14" fill="#4a148c" font-weight="bold">C#</text>
+</svg>

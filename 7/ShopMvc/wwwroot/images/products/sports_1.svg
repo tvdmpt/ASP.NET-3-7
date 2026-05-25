@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#fce4ec"/>
+  <path d="M160 170 Q150 130 180 110 Q200 95 220 110 Q250 130 240 170 L230 180 Q220 160 200 155 Q180 160 170 180 Z" fill="#ef5350"/>
+  <path d="M160 170 Q170 200 200 210 Q230 200 240 170" fill="#e53935"/>
+  <rect x="170" y="210" width="60" height="8" rx="2" fill="#c62828"/>
+  <text x="200" y="260" text-anchor="middle" font-family="Arial" font-size="14" fill="#b71c1c" font-weight="bold">Кроссовки</text>
+</svg>

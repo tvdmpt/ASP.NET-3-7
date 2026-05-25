@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e0f2f1"/>
+  <rect x="160" y="80" width="80" height="130" rx="3" fill="#26a69a"/>
+  <rect x="165" y="85" width="70" height="115" fill="#4db6ac"/>
+  <rect x="170" y="95" width="60" height="8" rx="2" fill="#00897b"/>
+  <rect x="170" y="110" width="50" height="6" rx="2" fill="#009688"/>
+  <rect x="170" y="125" width="55" height="6" rx="2" fill="#00897b"/>
+  <text x="200" y="255" text-anchor="middle" font-family="Arial" font-size="14" fill="#004d40" font-weight="bold">SQL</text>
+</svg>

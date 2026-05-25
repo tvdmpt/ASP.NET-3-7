@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e8f5e9"/>
+  <path d="M150 110 L200 90 L250 110 L260 160 L240 170 L230 130 L220 170 L200 180 L180 170 L170 130 L160 170 L140 160 Z" fill="#66bb6a"/>
+  <text x="200" y="255" text-anchor="middle" font-family="Arial" font-size="14" fill="#2e7d32" font-weight="bold">Футболка</text>
+</svg>
